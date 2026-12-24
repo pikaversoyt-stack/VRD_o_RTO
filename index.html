@@ -264,39 +264,63 @@
   </div>
 
   <script>
-    const players = ["Manu", "Ori", "Emilio", "Emi"];
+    const players = ["Manu", "Ori", "Emilio", "Emi","Paz","Jero","Josue"];
     let currentIndex = 0;
     let playedCount = 0;
 
     const verdadesBase = [
-      "{P}, si tuvieras que darle un beso en la mejilla a alguien de aquí para salvar el mundo, ¿a quién eliges y por qué?",
-      "{P}, ¿quién de {O1}, {O2} o {O3} tiene la mejor vibra cuando se pone nervioso/a?",
-      "{P}, confiesa quién del grupo te cae mejor cuando están a solas y qué es lo que más te gusta de esa persona.",
-      "{P}, si pudieras borrar un recuerdo vergonzoso frente a {O1}, ¿cuál sería?",
-      "{P}, ¿alguna vez tuviste un mini crush o momento de duda con alguien de este cuarto?",
-      "{P}, del 1 al 10, ¿qué tan buen/a besador/a crees que es {O1} según su personalidad?",
-      "{P}, ¿cuál es el secreto más épico que nunca le has contado a {O2}?",
-      "{P}, si tuvieras que quedarte encerrado/a 24 horas en un ascensor con {O1} o con {O3}, ¿a quién escoges?",
-      "{P}, ¿qué es lo más atrevido que has pensado hacer en una fiesta pero no te animaste?",
-      "{P}, si hoy todos tuvieran que decir tu mayor debilidad, ¿qué diría {O1}?",
-      "{P}, ¿a quién de aquí le darías un abrazo largo ahora mismo sin dar explicaciones?",
-      "{P}, ¿cuál fue la última mentira piadosa que le dijiste a alguien del grupo?"
-    ];
+  "{P}, si tuvieras que darle un beso en la mejilla a alguien de aquí para salvar el mundo, ¿a quién eliges y por qué?",
+  "{P}, ¿quién de {O1}, {O2} o {O3} tiene la mejor vibra cuando se pone nervioso/a?",
+  "{P}, confiesa quién del grupo te cae mejor cuando están a solas y qué es lo que más te gusta de esa persona.",
+  "{P}, si pudieras borrar un recuerdo vergonzoso frente a {O1}, ¿cuál sería?",
+  "{P}, ¿alguna vez tuviste un mini crush o momento de duda con alguien de este cuarto?",
+  "{P}, del 1 al 10, ¿qué tan buen/a besador/a crees que es {O1} según su personalidad?",
+  "{P}, ¿cuál es el secreto más épico que nunca le has contado a {O2}?",
+  "{P}, si tuvieras que quedarte encerrado/a 24 horas en un ascensor con {O1} o con {O3}, ¿a quién escoges?",
+  "{P}, ¿qué es lo más atrevido que has pensado hacer en una fiesta pero no te animaste?",
+  "{P}, si hoy todos tuvieran que decir tu mayor debilidad, ¿qué diría {O1}?",
+  "{P}, ¿a quién de aquí le darías un abrazo largo ahora mismo sin dar explicaciones?",
+  "{P}, ¿cuál fue la última mentira piadosa que le dijiste a alguien del grupo?",
+  "{P}, si tuvieras que pasarle tu celular desbloqueado por 3 minutos a {O1} o a {O2}, ¿quién te da menos miedo?",
+  "{P}, ¿cuál es la primera impresión equivocada que tuviste de {O1} cuando lo/la conociste?",
+  "{P}, entre {O1}, {O2} y {O3}, ¿a quién llamarías primero si salieras de una cita terrible?",
+  "{P}, ¿qué mensaje has borrado o editado tres veces antes de mandárselo a alguien de aquí?",
+  "{P}, si pudieras leer el último chat que tuvo {O1} hoy, ¿qué crees que encontrarías?",
+  "{P}, ¿quién de este grupo crees que sobrevive mejor a un chisme y quién lo suelta en 5 segundos?",
+  "{P}, confiesa una manía o hábito raro tuyo que {O2} probablemente ya notó.",
+  "{P}, si tuvieras que armar una pareja sorpresa con dos personas de aquí, ¿a quiénes juntarías y por qué?",
+  "{P}, ¿cuál ha sido tu mayor 'tierra trágame' estando cerca de {O1}?",
+  "{P}, ¿qué canción te recuerda instantáneamente a {O3} aunque no tenga nada que ver con esa persona?",
+  "{P}, del 1 al 10, ¿qué tan buen cómplice serías para cubrirle una locura a {O1}?",
+  "{P}, ¿alguna vez fingiste que te gustaba un plan solo por no quedar mal con {O2} o {O3}?"
+];
 
     const retosBase = [
-      "{P}, dale un beso en la mejilla en cámara lenta y con música dramática tarareada por {O2} a {O1}.",
-      "{P}, dale un abrazo de película de 10 segundos a {O1} mientras {O2} y {O3} narran la escena como comentaristas.",
-      "{P}, mírate fijamente a los ojos con {O1} durante 15 segundos sin reírte; si alguno se ríe, le da un beso en la mejilla al otro.",
-      "{P}, dale un beso en la frente o en la mejilla a {O1} y dile un cumplido súper épico como si estuvieran en los premios Oscar.",
-      "{P}, haz una pose de portada de revista abrazando a {O1} y {O2} durante 10 segundos.",
-      "{P}, deja que {O1} elija a quién del grupo debes darle un beso rápido en la mejilla y un choque de manos épico.",
-      "{P}, actúa como guardaespaldas personal de {O1} durante las próximas 2 rondas, protegiéndolo/a de todo.",
-      "{P}, susúrrale algo súper gracioso al oído a {O2} hasta hacerlo/a reír, y luego dale un beso en la mejilla.",
-      "{P}, haz un brindis épico mirando a los ojos a {O3} como si fueran los protagonistas de una serie.",
-      "{P}, dale un abrazo grupal a {O1}, {O2} y {O3} mientras gritas el grito de guerra más épico que se te ocurra.",
-      "{P}, deja que {O1} escriba una palabra en tu mano o brazo mientras tú mantienes cara seria sin moverte.",
-      "{P}, hazle una declaración de amistad o admiración súper teatral de rodillas a {O2}."
-    ];
+  "{P}, dale un beso en la mejilla en cámara lenta y con música dramática tarareada por {O2} a {O1}.",
+  "{P}, dale un abrazo de película de 10 segundos a {O1} mientras {O2} y {O3} narran la escena como comentaristas.",
+  "{P}, mírate fijamente a los ojos con {O1} durante 15 segundos sin reírte; si alguno se ríe, le da un beso en la mejilla al otro.",
+  "{P}, dale un beso en la frente o en la mejilla a {O1} y dile un cumplido súper épico como si estuvieran en los premios Oscar.",
+  "{P}, haz una pose de portada de revista abrazando a {O1} y {O2} durante 10 segundos.",
+  "{P}, deja que {O1} elija a quién del grupo debes darle un beso rápido en la mejilla y un choque de manos épico.",
+  "{P}, actúa como guardaespaldas personal de {O1} durante las próximas 2 rondas, protegiéndolo/a de todo.",
+  "{P}, susúrrale algo súper gracioso al oído a {O2} hasta hacerlo/a reír, y luego dale un beso en la mejilla.",
+  "{P}, haz un brindis épico mirando a los ojos a {O3} como si fueran los protagonistas de una serie.",
+  "{P}, dale un abrazo grupal a {O1}, {O2} y {O3} mientras gritas el grito de guerra más épico que se te ocurra.",
+  "{P}, deja que {O1} escriba una palabra en tu mano o brazo mientras tú mantienes cara seria sin moverte.",
+  "{P}, hazle una declaración de amistad o admiración súper teatral de rodillas a {O2}.",
+  "{P}, dale un beso de medialuna a {O1} mientras {O2} hace efecto de sonido de campanitas.",
+  "{P}, si {O1} acepta, dale un pico rápido en la boca; si dice que no, cámbialo por un beso en la mejilla y una reverencia.",
+  "{P}, haz un duelo de miradas con {O2} a 5 centímetros de distancia; el primero en parpadear le da un beso de medialuna al otro.",
+  "{P}, dile a {O1} la frase más cursi de telenovela y remata con un beso en la mano o en la comisura (si está de acuerdo).",
+  "{P}, deja que {O1} y {O2} decidan si tu próximo beso es en la mejilla, en la frente o un piquito en la boca (siempre que {O3} acepte).",
+  "{P}, haz el pase de un dulce o galleta de boca a boca con {O1} sin usar las manos; si se cae, {O2} pone el siguiente reto.",
+  "{P}, acomódale el cabello a {O2} como estilista de celebridades y dale un beso de medialuna al terminar.",
+  "{P}, actúa como si {O1} fuera tu crush secreto en una película romántica durante 20 segundos y despídete con un beso en la mejilla.",
+  "{P}, haz una entrada triunfal hacia {O3}, pónganse espalda con espalda y luego gírense para un choque de caderas o un pico rápido si ambos quieren.",
+  "{P}, deja que {O1} te ponga un apodo ridículo y responde con un beso en la mejilla en tono de disculpa oficial.",
+  "{P}, haz un 'beso de despedida' súper exagerado a {O2} como si te fueras a la guerra por 3 años.",
+  "{P}, si {O1} está de acuerdo, dale un beso en la boca de 2 segundos con {O3} contando el tiempo en voz alta; si no, haz 10 sentadillas mirando a {O1}."
+];
 
     let poolVerdad = [...verdadesBase];
     let poolReto = [...retosBase];
