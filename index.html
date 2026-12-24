@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verdad o Reto Épico</title>
+  <style>
+    :root {
+      --bg-1: #090b16;
+      --bg-2: #141933;
+      --card: rgba(24, 30, 58, 0.85);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f5f7ff;
+      --muted: #9aa4c7;
+      --verdad: #00d4ff;
+      --verdad-glow: rgba(0, 212, 255, 0.35);
+      --reto: #ff2a7a;
+      --reto-glow: rgba(255, 42, 122, 0.35);
+      --gold: #ffbe0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top right, #231942, transparent 45%),
+                  radial-gradient(circle at bottom left, #0b2545, transparent 50%),
+                  linear-gradient(135deg, var(--bg-1), var(--bg-2));
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 28px 24px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      background: rgba(255, 190, 11, 0.15);
+      color: var(--gold);
+      border: 1px solid rgba(255, 190, 11, 0.35);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 20px;
+      background: linear-gradient(90deg, #fff, #b8c6ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .players {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .player-pill {
+      padding: 10px 6px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .player-pill.active {
+      background: linear-gradient(135deg, rgba(255, 190, 11, 0.25), rgba(255, 42, 122, 0.25));
+      border-color: var(--gold);
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(255, 190, 11, 0.2);
+    }
+
+    .spin-btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      margin-bottom: 18px;
+      transition: 0.2s;
+    }
+
+    .spin-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .turn-label {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .turn-label strong {
+      color: var(--gold);
+      font-size: 1.15rem;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .btn-choice {
+      padding: 18px 14px;
+      border: none;
+      border-radius: 18px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      color: #fff;
+      transition: transform 0.18s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-choice:active {
+      transform: scale(0.96);
+    }
+
+    .btn-verdad {
+      background: linear-gradient(135deg, #0077ff, var(--verdad));
+      box-shadow: 0 10px 25px var(--verdad-glow);
+    }
+
+    .btn-reto {
+      background: linear-gradient(135deg, #b5179e, var(--reto));
+      box-shadow: 0 10px 25px var(--reto-glow);
+    }
+
+    .result-card {
+      min-height: 175px;
+      border-radius: 22px;
+      padding: 24px 20px;
+      background: rgba(10, 13, 28, 0.7);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: all 0.3s ease;
+    }
+
+    .result-card.verdad-mode {
+      border-color: var(--verdad);
+      box-shadow: inset 0 0 25px rgba(0, 212, 255, 0.15);
+    }
+
+    .result-card.reto-mode {
+      border-color: var(--reto);
+      box-shadow: inset 0 0 25px rgba(255, 42, 122, 0.18);
+    }
+
+    .card-type {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .verdad-mode .card-type { color: var(--verdad); }
+    .reto-mode .card-type { color: var(--reto); }
+
+    .card-text {
+      font-size: 1.15rem;
+      line-height: 1.5;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .footer-actions {
+      margin-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .reset-link {
+      background: none;
+      border: none;
+      color: var(--muted);
+      text-decoration: underline;
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+
+    .pop {
+      animation: popIn 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <span class="badge">🔥 Edición Épica</span>
+    <h1>Verdad o Reto</h1>
+
+    <div class="players" id="playersList"></div>
+
+    <button class="spin-btn" id="spinBtn">🎲 Elegir jugador al azar</button>
+
+    <div class="turn-label">
+      Turno de: <strong id="currentPlayer">Manu</strong>
+    </div>
+
+    <div class="choice-grid">
+      <button class="btn-choice btn-verdad" id="btnVerdad">💬 VERDAD</button>
+      <button class="btn-choice btn-reto" id="btnReto">⚡ RETO</button>
+    </div>
+
+    <div class="result-card" id="resultCard">
+      <div class="card-type" id="cardType">LISTOS PARA JUGAR</div>
+      <div class="card-text" id="cardText">
+        Elige un jugador y presiona <strong>VERDAD</strong> o <strong>RETO</strong> para empezar el caos.
+      </div>
+    </div>
+
+    <div class="footer-actions">
+      <span id="counter">Cartas jugadas: 0</span>
+      <button class="reset-link" id="resetBtn">Reiniciar mazo</button>
+    </div>
+  </div>
+
+  <script>
+    const players = ["Manu", "Ori", "Emilio", "Emi"];
+    let currentIndex = 0;
+    let playedCount = 0;
+
+    const verdadesBase = [
+      "{P}, si tuvieras que darle un beso en la mejilla a alguien de aquí para salvar el mundo, ¿a quién eliges y por qué?",
+      "{P}, ¿quién de {O1}, {O2} o {O3} tiene la mejor vibra cuando se pone nervioso/a?",
+      "{P}, confiesa quién del grupo te cae mejor cuando están a solas y qué es lo que más te gusta de esa persona.",
+      "{P}, si pudieras borrar un recuerdo vergonzoso frente a {O1}, ¿cuál sería?",
+      "{P}, ¿alguna vez tuviste un mini crush o momento de duda con alguien de este cuarto?",
+      "{P}, del 1 al 10, ¿qué tan buen/a besador/a crees que es {O1} según su personalidad?",
+      "{P}, ¿cuál es el secreto más épico que nunca le has contado a {O2}?",
+      "{P}, si tuvieras que quedarte encerrado/a 24 horas en un ascensor con {O1} o con {O3}, ¿a quién escoges?",
+      "{P}, ¿qué es lo más atrevido que has pensado hacer en una fiesta pero no te animaste?",
+      "{P}, si hoy todos tuvieran que decir tu mayor debilidad, ¿qué diría {O1}?",
+      "{P}, ¿a quién de aquí le darías un abrazo largo ahora mismo sin dar explicaciones?",
+      "{P}, ¿cuál fue la última mentira piadosa que le dijiste a alguien del grupo?"
+    ];
+
+    const retosBase = [
+      "{P}, dale un beso en la mejilla en cámara lenta y con música dramática tarareada por {O2} a {O1}.",
+      "{P}, dale un abrazo de película de 10 segundos a {O1} mientras {O2} y {O3} narran la escena como comentaristas.",
+      "{P}, mírate fijamente a los ojos con {O1} durante 15 segundos sin reírte; si alguno se ríe, le da un beso en la mejilla al otro.",
+      "{P}, dale un beso en la frente o en la mejilla a {O1} y dile un cumplido súper épico como si estuvieran en los premios Oscar.",
+      "{P}, haz una pose de portada de revista abrazando a {O1} y {O2} durante 10 segundos.",
+      "{P}, deja que {O1} elija a quién del grupo debes darle un beso rápido en la mejilla y un choque de manos épico.",
+      "{P}, actúa como guardaespaldas personal de {O1} durante las próximas 2 rondas, protegiéndolo/a de todo.",
+      "{P}, susúrrale algo súper gracioso al oído a {O2} hasta hacerlo/a reír, y luego dale un beso en la mejilla.",
+      "{P}, haz un brindis épico mirando a los ojos a {O3} como si fueran los protagonistas de una serie.",
+      "{P}, dale un abrazo grupal a {O1}, {O2} y {O3} mientras gritas el grito de guerra más épico que se te ocurra.",
+      "{P}, deja que {O1} escriba una palabra en tu mano o brazo mientras tú mantienes cara seria sin moverte.",
+      "{P}, hazle una declaración de amistad o admiración súper teatral de rodillas a {O2}."
+    ];
+
+    let poolVerdad = [...verdadesBase];
+    let poolReto = [...retosBase];
+
+    const playersListEl = document.getElementById("playersList");
+    const currentPlayerEl = document.getElementById("currentPlayer");
+    const resultCardEl = document.getElementById("resultCard");
+    const cardTypeEl = document.getElementById("cardType");
+    const cardTextEl = document.getElementById("cardText");
+    const counterEl = document.getElementById("counter");
+
+    function renderPlayers() {
+      playersListEl.innerHTML = "";
+      players.forEach((name, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "player-pill" + (idx === currentIndex ? " active" : "");
+        btn.textContent = name;
+        btn.onclick = () => {
+          currentIndex = idx;
+          updateTurnUI();
+        };
+        playersListEl.appendChild(btn);
+      });
+    }
+
+    function updateTurnUI() {
+      currentPlayerEl.textContent = players[currentIndex];
+      renderPlayers();
+    }
+
+    function formatPrompt(template) {
+      const active = players[currentIndex];
+      const others = players.filter((_, i) => i !== currentIndex).sort(() => Math.random() - 0.5);
+      return template
+        .replaceAll("{P}", `<strong>${active}</strong>`)
+        .replaceAll("{O1}", `<strong>${others[0]}</strong>`)
+        .replaceAll("{O2}", `<strong>${others[1]}</strong>`)
+        .replaceAll("{O3}", `<strong>${others[2]}</strong>`);
+    }
+
+    function drawCard(type) {
+      let pool = type === "verdad" ? poolVerdad : poolReto;
+      if (pool.length === 0) {
+        if (type === "verdad") {
+          poolVerdad = [...verdadesBase];
+          pool = poolVerdad;
+        } else {
+          poolReto = [...retosBase];
+          pool = poolReto;
+        }
+      }
+
+      const randomIdx = Math.floor(Math.random() * pool.length);
+      const selected = pool.splice(randomIdx, 1)[0];
+
+      resultCardEl.classList.remove("verdad-mode", "reto-mode", "pop");
+      void resultCardEl.offsetWidth;
+      resultCardEl.classList.add(type === "verdad" ? "verdad-mode" : "reto-mode", "pop");
+
+      cardTypeEl.textContent = type === "verdad" ? "💬 VERDAD ÉPICA" : "⚡ RETO ÉPICO";
+      cardTextEl.innerHTML = formatPrompt(selected);
+
+      playedCount++;
+      counterEl.textContent = `Cartas jugadas: ${playedCount}`;
+
+      // Avanzar automáticamente al siguiente jugador para la próxima ronda
+      currentIndex = (currentIndex + 1) % players.length;
+      updateTurnUI();
+    }
+
+    document.getElementById("btnVerdad").onclick = () => drawCard("verdad");
+    document.getElementById("btnReto").onclick = () => drawCard("reto");
+
+    document.getElementById("spinBtn").onclick = () => {
+      let spins = 0;
+      const interval = setInterval(() => {
+        currentIndex = Math.floor(Math.random() * players.length);
+        updateTurnUI();
+        spins++;
+        if (spins >= 10) clearInterval(interval);
+      }, 60);
+    };
+
+    document.getElementById("resetBtn").onclick = () => {
+      poolVerdad = [...verdadesBase];
+      poolReto = [...retosBase];
+      playedCount = 0;
+      counterEl.textContent = "Cartas jugadas: 0";
+      resultCardEl.classList.remove("verdad-mode", "reto-mode");
+      cardTypeEl.textContent = "MAZO REINICIADO";
+      cardTextEl.innerHTML = "Todas las verdades y retos están listos de nuevo.";
+    };
+
+    updateTurnUI();
+  </script>
+</body>
+</html>
