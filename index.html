@@ -8,7 +8,7 @@
     :root {
       --bg-1: #090b16;
       --bg-2: #141933;
-      --card: rgba(24, 30, 58, 0.85);
+      --card: rgba(24, 30, 58, 0.88);
       --border: rgba(255, 255, 255, 0.12);
       --text: #f5f7ff;
       --muted: #9aa4c7;
@@ -17,6 +17,18 @@
       --reto: #ff2a7a;
       --reto-glow: rgba(255, 42, 122, 0.35);
       --gold: #ffbe0b;
+      --galaxy: #a855f7;
+    }
+
+    body.verso-gold {
+      --bg-1: #161004;
+      --bg-2: #2b1f07;
+      --card: rgba(42, 31, 10, 0.92);
+      --border: rgba(255, 190, 11, 0.38);
+      --verdad: #ffd166;
+      --verdad-glow: rgba(255, 209, 102, 0.35);
+      --reto: #ff9f1c;
+      --reto-glow: rgba(255, 159, 28, 0.35);
     }
 
     * {
@@ -40,15 +52,28 @@
 
     .app {
       width: 100%;
-      max-width: 520px;
+      max-width: 640px;
       background: var(--card);
       backdrop-filter: blur(16px);
       border: 1px solid var(--border);
       border-radius: 28px;
-      padding: 28px 24px;
+      padding: 26px 22px;
       box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
       text-align: center;
     }
+
+    .admin-banner {
+      display: none;
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(255, 190, 11, 0.18);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+    .admin-banner.show { display: block; }
 
     .badge {
       display: inline-block;
@@ -61,188 +86,280 @@
       background: rgba(255, 190, 11, 0.15);
       color: var(--gold);
       border: 1px solid rgba(255, 190, 11, 0.35);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     h1 {
-      font-size: 1.9rem;
+      font-size: 1.85rem;
       font-weight: 800;
-      letter-spacing: -0.5px;
-      margin-bottom: 20px;
+      margin-bottom: 14px;
       background: linear-gradient(90deg, #fff, #b8c6ff);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .players {
+    .top-bar {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: 1fr 1fr auto auto;
       gap: 8px;
-      margin-bottom: 20px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 560px) { .top-bar { grid-template-columns: 1fr 1fr; } }
+
+    select, input, button {
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      padding: 10px 12px;
+      font-size: 0.88rem;
     }
 
-    .player-pill {
-      padding: 10px 6px;
+    .players {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .player-card {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 8px 10px;
       border-radius: 14px;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border);
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.86rem;
       color: var(--muted);
       cursor: pointer;
-      transition: all 0.25s ease;
+      transition: all 0.2s ease;
     }
 
-    .player-pill.active {
+    .player-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .player-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      opacity: 0.85;
+    }
+
+    .player-card.active {
       background: linear-gradient(135deg, rgba(255, 190, 11, 0.25), rgba(255, 42, 122, 0.25));
       border-color: var(--gold);
       color: #fff;
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(255, 190, 11, 0.2);
+    }
+
+    .player-card.blocked {
+      opacity: 0.45;
+      text-decoration: line-through;
+    }
+
+    .lock-btn {
+      padding: 2px 6px;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      cursor: pointer;
+      background: rgba(0, 0, 0, 0.35);
     }
 
     .spin-btn {
       width: 100%;
-      padding: 12px;
+      padding: 11px;
       border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
       background: rgba(255, 255, 255, 0.08);
-      color: #fff;
       font-weight: 700;
-      font-size: 0.95rem;
       cursor: pointer;
-      margin-bottom: 18px;
-      transition: 0.2s;
+      margin-bottom: 12px;
     }
 
-    .spin-btn:hover {
-      background: rgba(255, 255, 255, 0.14);
+    .secret-panel {
+      display: none;
+      margin-bottom: 12px;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(10, 13, 28, 0.65);
+      border: 1px dashed var(--border);
+      text-align: left;
+      font-size: 0.82rem;
+      color: var(--muted);
     }
+    .secret-panel.open { display: grid; gap: 10px; }
+    .secret-panel label { display: flex; justify-content: space-between; margin-bottom: 3px; }
+    .secret-panel input[type="range"] { width: 100%; padding: 0; accent-color: var(--gold); }
 
-    .turn-label {
+    .turn-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
       font-size: 0.95rem;
       color: var(--muted);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
-
-    .turn-label strong {
-      color: var(--gold);
-      font-size: 1.15rem;
-    }
+    .turn-bar strong { color: var(--gold); font-size: 1.12rem; }
+    .pass-btn { padding: 6px 11px; font-size: 0.8rem; cursor: pointer; background: rgba(255, 255, 255, 0.1); }
 
     .choice-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 14px;
-      margin-bottom: 22px;
+      margin-bottom: 16px;
     }
 
     .btn-choice {
-      padding: 18px 14px;
+      padding: 17px 14px;
       border: none;
       border-radius: 18px;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 800;
-      letter-spacing: 0.5px;
       cursor: pointer;
       color: #fff;
-      transition: transform 0.18s ease, box-shadow 0.25s ease;
     }
 
-    .btn-choice:active {
-      transform: scale(0.96);
-    }
-
-    .btn-verdad {
-      background: linear-gradient(135deg, #0077ff, var(--verdad));
-      box-shadow: 0 10px 25px var(--verdad-glow);
-    }
-
-    .btn-reto {
-      background: linear-gradient(135deg, #b5179e, var(--reto));
-      box-shadow: 0 10px 25px var(--reto-glow);
-    }
+    .btn-verdad { background: linear-gradient(135deg, #0077ff, var(--verdad)); box-shadow: 0 10px 25px var(--verdad-glow); }
+    .btn-reto { background: linear-gradient(135deg, #b5179e, var(--reto)); box-shadow: 0 10px 25px var(--reto-glow); }
 
     .result-card {
-      min-height: 175px;
+      min-height: 168px;
       border-radius: 22px;
-      padding: 24px 20px;
-      background: rgba(10, 13, 28, 0.7);
+      padding: 22px 18px;
+      background: rgba(10, 13, 28, 0.72);
       border: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      transition: all 0.3s ease;
+      position: relative;
     }
 
-    .result-card.verdad-mode {
-      border-color: var(--verdad);
-      box-shadow: inset 0 0 25px rgba(0, 212, 255, 0.15);
+    .result-card.verdad-mode { border-color: var(--verdad); box-shadow: inset 0 0 25px rgba(0, 212, 255, 0.15); }
+    .result-card.reto-mode { border-color: var(--reto); box-shadow: inset 0 0 25px rgba(255, 42, 122, 0.18); }
+
+    .result-card.rare-gold {
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 28px rgba(255, 190, 11, 0.35), inset 0 0 26px rgba(255, 190, 11, 0.18);
+      background: linear-gradient(145deg, rgba(44, 32, 8, 0.9), rgba(14, 16, 30, 0.9));
     }
 
-    .result-card.reto-mode {
-      border-color: var(--reto);
-      box-shadow: inset 0 0 25px rgba(255, 42, 122, 0.18);
+    .result-card.rare-galaxy {
+      border: 2px solid #c084fc;
+      box-shadow: 0 0 32px rgba(168, 85, 247, 0.45), inset 0 0 30px rgba(56, 189, 248, 0.22);
+      background: linear-gradient(135deg, rgba(59, 7, 100, 0.85), rgba(12, 74, 110, 0.85));
     }
 
-    .card-type {
-      font-size: 0.8rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      margin-bottom: 10px;
-    }
-
+    .card-type { font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; }
     .verdad-mode .card-type { color: var(--verdad); }
     .reto-mode .card-type { color: var(--reto); }
+    .rare-gold .card-type { color: #fde047; }
+    .rare-galaxy .card-type { color: #e9d5ff; }
+    .card-text { font-size: 1.08rem; line-height: 1.5; font-weight: 600; color: #fff; }
 
-    .card-text {
-      font-size: 1.15rem;
-      line-height: 1.5;
-      font-weight: 600;
-      color: #fff;
+    .custom-box {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 110px 1fr auto;
+      gap: 6px;
     }
+    @media (max-width: 520px) { .custom-box { grid-template-columns: 1fr; } }
+
+    .tools {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    @media (max-width: 520px) { .tools { grid-template-columns: 1fr; } }
+
+    .row { display: flex; gap: 6px; }
+    .row input { flex: 1; min-width: 0; }
+
+    details.history {
+      margin-top: 12px;
+      text-align: left;
+      background: rgba(10, 13, 28, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+    }
+    details.history summary { cursor: pointer; font-weight: 700; color: var(--muted); }
+    .history-list { list-style: none; margin-top: 8px; display: grid; gap: 6px; }
+    .history-item { padding: 7px 9px; border-radius: 10px; background: rgba(255, 255, 255, 0.04); line-height: 1.35; }
 
     .footer-actions {
-      margin-top: 16px;
+      margin-top: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
       font-size: 0.82rem;
       color: var(--muted);
     }
 
-    .reset-link {
-      background: none;
-      border: none;
-      color: var(--muted);
-      text-decoration: underline;
-      cursor: pointer;
-      font-size: 0.82rem;
-    }
-
-    .pop {
-      animation: popIn 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    }
-
-    @keyframes popIn {
-      0% { opacity: 0; transform: scale(0.92); }
-      100% { opacity: 1; transform: scale(1); }
-    }
+    .reset-link { background: none; border: none; color: var(--muted); text-decoration: underline; cursor: pointer; }
+    .pop { animation: popIn 0.25s ease; }
+    @keyframes popIn { 0% { opacity: 0; transform: scale(0.94); } 100% { opacity: 1; transform: scale(1); } }
   </style>
 </head>
 <body>
   <div class="app">
+    <div id="adminBanner" class="admin-banner">MEGA ADMIN :) — Control total activado.</div>
     <span class="badge">🔥 Edición Épica</span>
     <h1>Verdad o Reto</h1>
+
+    <div class="top-bar">
+      <select id="modeSelect">
+        <option value="epico">Modo Épico</option>
+        <option value="amigos">Modo Amigos</option>
+        <option value="gaming">Modo Caos / Gaming</option>
+        <option value="atrevido">Modo Atrevido</option>
+      </select>
+      <select id="toneSelect" title="Tono">
+        <option value="normal">Tono: Normal</option>
+        <option value="tranquilo">Tono: Tranquilo</option>
+        <option value="picante">Tono: Picante</option>
+      </select>
+      <button id="unlockAllBtn" type="button">Desbloquear</button>
+      <button id="toggleSecretBtn" type="button" title="Ajustes">⚙️</button>
+    </div>
+
+    <div id="secretPanel" class="secret-panel">
+      <div>
+        <label><span>Frecuencia de turnos</span><strong id="weightVal">Media-alta</strong></label>
+        <input type="range" id="weightRange" min="1" max="7" step="0.5" value="2.5" />
+      </div>
+      <div>
+        <label><span>Probabilidad de reto cruzado</span><strong id="pairVal">20%</strong></label>
+        <input type="range" id="pairRange" min="0" max="100" step="5" value="20" />
+      </div>
+      <div>
+        <label><span>Probabilidad carta dorada</span><strong id="goldVal">4.0%</strong></label>
+        <input type="range" id="goldRange" min="0" max="15" step="0.5" value="4" />
+      </div>
+      <div>
+        <label><span>Probabilidad carta galaxy</span><strong id="galaxyVal">1.5%</strong></label>
+        <input type="range" id="galaxyRange" min="0" max="8" step="0.5" value="1.5" />
+      </div>
+    </div>
 
     <div class="players" id="playersList"></div>
 
     <button class="spin-btn" id="spinBtn">🎲 Elegir jugador al azar</button>
 
-    <div class="turn-label">
-      Turno de: <strong id="currentPlayer">Manu</strong>
+    <div class="turn-bar">
+      <span>Turno de: <strong id="currentPlayer">Manu</strong></span>
+      <button id="passBtn" class="pass-btn" type="button">⏭️ Usar comodín de paso</button>
     </div>
 
     <div class="choice-grid">
@@ -257,164 +374,609 @@
       </div>
     </div>
 
+    <div class="custom-box">
+      <select id="customType">
+        <option value="verdad">Verdad</option>
+        <option value="reto">Reto</option>
+      </select>
+      <input id="customText" placeholder="Agregar verdad o reto ({P}, {O1}, {O2})..." />
+      <button id="addCustomBtn" type="button">Guardar carta</button>
+    </div>
+
+    <div class="tools">
+      <div class="row">
+        <input id="newPlayerInput" placeholder="Agregar jugador..." />
+        <button id="addPlayerBtn" type="button">+</button>
+      </div>
+      <div class="row">
+        <input id="codeInput" placeholder="Código especial..." />
+        <button id="codeBtn" type="button">OK</button>
+      </div>
+    </div>
+
+    <details class="history">
+      <summary>📜 Historial (últimas 5 cartas)</summary>
+      <ul id="historyList" class="history-list"></ul>
+    </details>
+
     <div class="footer-actions">
       <span id="counter">Cartas jugadas: 0</span>
-      <button class="reset-link" id="resetBtn">Reiniciar mazo</button>
+      <div class="row">
+        <button class="reset-link" id="resetBtn">Reiniciar mazo</button>
+        <button class="reset-link" id="wipeSaveBtn">Borrar guardado</button>
+      </div>
     </div>
   </div>
 
   <script>
-    const players = ["Manu", "Ori", "Emilio", "Emi","Paz","Jero","Josue"];
+    const STORAGE_KEY = "verso_vor_save_v1";
+
+    const defaultPlayers = [
+      { name: "Manu", blocked: false, passes: 2, score: 0, lastType: null },
+      { name: "Ori", blocked: false, passes: 2, score: 0, lastType: null },
+      { name: "Emilio", blocked: false, passes: 2, score: 0, lastType: null },
+      { name: "Emi", blocked: false, passes: 2, score: 0, lastType: null },
+      { name: "Paz", blocked: false, passes: 2, score: 0, lastType: null },
+      { name: "Jero", blocked: false, passes: 2, score: 0, lastType: null },
+      { name: "Josue", blocked: false, passes: 2, score: 0, lastType: null }
+    ];
+
+    const verdadesOriginales = [
+      "{P}, si tuvieras que darle un beso en la mejilla a alguien de aquí para salvar el mundo, ¿a quién eliges y por qué?",
+      "{P}, ¿quién de {O1}, {O2} o {O3} tiene la mejor vibra cuando se pone nervioso/a?",
+      "{P}, confiesa quién del grupo te cae mejor cuando están a solas y qué es lo que más te gusta de esa persona.",
+      "{P}, si pudieras borrar un recuerdo vergonzoso frente a {O1}, ¿cuál sería?",
+      "{P}, ¿alguna vez tuviste un mini crush o momento de duda con alguien de este cuarto?",
+      "{P}, del 1 al 10, ¿qué tan buen/a besador/a crees que es {O1} según su personalidad?",
+      "{P}, ¿cuál es el secreto más épico que nunca le has contado a {O2}?",
+      "{P}, si tuvieras que quedarte encerrado/a 24 horas en un ascensor con {O1} o con {O3}, ¿a quién escoges?",
+      "{P}, ¿qué es lo más atrevido que has pensado hacer en una fiesta pero no te animaste?",
+      "{P}, si hoy todos tuvieran que decir tu mayor debilidad, ¿qué diría {O1}?",
+      "{P}, ¿a quién de aquí le darías un abrazo largo ahora mismo sin dar explicaciones?",
+      "{P}, ¿cuál fue la última mentira piadosa que le dijiste a alguien del grupo?",
+      "{P}, si tuvieras que pasarle tu celular desbloqueado por 3 minutos a {O1} o a {O2}, ¿quién te da menos miedo?",
+      "{P}, ¿cuál es la primera impresión equivocada que tuviste de {O1} cuando lo/la conociste?",
+      "{P}, entre {O1}, {O2} y {O3}, ¿a quién llamarías primero si salieras de una cita terrible?",
+      "{P}, ¿qué mensaje has borrado o editado tres veces antes de mandárselo a alguien de aquí?",
+      "{P}, si pudieras leer el último chat que tuvo {O1} hoy, ¿qué crees que encontrarías?",
+      "{P}, ¿quién de este grupo crees que sobrevive mejor a un chisme y quién lo suelta en 5 segundos?",
+      "{P}, confiesa una manía o hábito raro tuyo que {O2} probablemente ya notó.",
+      "{P}, si tuvieras que armar una pareja sorpresa con dos personas de aquí, ¿a quiénes juntarías y por qué?",
+      "{P}, ¿cuál ha sido tu mayor 'tierra trágame' estando cerca de {O1}?",
+      "{P}, ¿qué canción te recuerda instantáneamente a {O3} aunque no tenga nada que ver con esa persona?",
+      "{P}, del 1 al 10, ¿qué tan buen cómplice serías para cubrirle una locura a {O1}?",
+      "{P}, ¿alguna vez fingiste que te gustaba un plan solo por no quedar mal con {O2} o {O3}?"
+    ];
+
+    const retosOriginales = [
+      "{P}, dale un beso en la mejilla en cámara lenta y con música dramática tarareada por {O2} a {O1}.",
+      "{P}, dale un abrazo de película de 10 segundos a {O1} mientras {O2} y {O3} narran la escena como comentaristas.",
+      "{P}, mírate fijamente a los ojos con {O1} durante 15 segundos sin reírte; si alguno se ríe, le da un beso en la mejilla al otro.",
+      "{P}, dale un beso en la frente o en la mejilla a {O1} y dile un cumplido súper épico como si estuvieran en los premios Oscar.",
+      "{P}, haz una pose de portada de revista abrazando a {O1} y {O2} durante 10 segundos.",
+      "{P}, deja que {O1} elija a quién del grupo debes darle un beso rápido en la mejilla y un choque de manos épico.",
+      "{P}, actúa como guardaespaldas personal de {O1} durante las próximas 2 rondas, protegiéndolo/a de todo.",
+      "{P}, susúrrale algo súper gracioso al oído a {O2} hasta hacerlo/a reír, y luego dale un beso en la mejilla.",
+      "{P}, haz un brindis épico mirando a los ojos a {O3} como si fueran los protagonistas de una serie.",
+      "{P}, dale un abrazo grupal a {O1}, {O2} y {O3} mientras gritas el grito de guerra más épico que se te ocurra.",
+      "{P}, deja que {O1} escriba una palabra en tu mano o brazo mientras tú mantienes cara seria sin moverte.",
+      "{P}, hazle una declaración de amistad o admiración súper teatral de rodillas a {O2}.",
+      "{P}, dale un beso de medialuna a {O1} mientras {O2} hace efecto de sonido de campanitas.",
+      "{P}, si {O1} acepta, dale un pico rápido en la boca; si dice que no, cámbialo por un beso en la mejilla y una reverencia.",
+      "{P}, haz un duelo de miradas con {O2} a 5 centímetros de distancia; el primero en parpadear le da un beso de medialuna al otro.",
+      "{P}, dile a {O1} la frase más cursi de telenovela y remata con un beso en la mano o en la comisura (si está de acuerdo).",
+      "{P}, deja que {O1} y {O2} decidan si tu próximo beso es en la mejilla, en la frente o un piquito en la boca (siempre que {O3} acepte).",
+      "{P}, haz el pase de un dulce o galleta de boca a boca con {O1} sin usar las manos; si se cae, {O2} pone el siguiente reto.",
+      "{P}, acomódale el cabello a {O2} como estilista de celebridades y dale un beso de medialuna al terminar.",
+      "{P}, actúa como si {O1} fuera tu crush secreto en una película romántica durante 20 segundos y despídete con un beso en la mejilla.",
+      "{P}, haz una entrada triunfal hacia {O3}, pónganse espalda con espalda y luego gírense para un choque de caderas o un pico rápido si ambos quieren.",
+      "{P}, deja que {O1} te ponga un apodo ridículo y responde con un beso en la mejilla en tono de disculpa oficial.",
+      "{P}, haz un 'beso de despedida' súper exagerado a {O2} como si te fueras a la guerra por 3 años.",
+      "{P}, si {O1} está de acuerdo, dale un beso en la boca de 2 segundos con {O3} contando el tiempo en voz alta; si no, haz 10 sentadillas mirando a {O1}."
+    ];
+
+    const bancoVerdadesBase = {
+      epico: [
+        ...verdadesOriginales,
+        "{P}, ¿qué cosa de {O1} admiras en secreto y nunca le has dicho?",
+        "{P}, si {O2} tuviera que leer tu historial de búsquedas de hoy, ¿qué te daría más pena?",
+        "{P}, ¿a quién de aquí le darías el control total de tu Instagram por 10 minutos?",
+        "{P}, ¿cuál es la teoría más loca que tienes sobre {O3}?"
+      ],
+      amigos: [
+        "{P}, ¿quién de aquí ganaría una pelea de almohadas contra todos los demás?",
+        "{P}, ¿qué apodo le pondrías a {O1} si fuera villano de caricatura?",
+        "{P}, ¿cuál ha sido el plan más improvisado y desastroso de este grupo?",
+        "{P}, si {O2} y {O3} abrieran un restaurante, ¿qué sería lo peor del menú?",
+        "{P}, ¿qué frase tuya repites tanto que ya todos se la saben?",
+        "{P}, ¿quién se quedaría dormido primero en una película de acción?"
+      ],
+      gaming: [
+        "{P}, ¿cuál ha sido tu mayor fail técnico o de construcción que nadie debía ver?",
+        "{P}, si {O1} fuera tu dúo en una partida final, ¿confías o te estresas?",
+        "{P}, ¿qué juego has desinstalado por rabia y vuelto a instalar el mismo día?",
+        "{P}, ¿a quién de aquí pondrías de capitán y a quién de distractor?",
+        "{P}, ¿cuál es tu excusa favorita cuando pierdes?"
+      ],
+      atrevido: [
+        "{P}, ¿cuál es el cumplido más atrevido que le darías a {O1} en este momento?",
+        "{P}, si tuvieras que elegir entre confesar tu último crush o mostrar tu galería de memes a {O2}, ¿qué eliges?",
+        "{P}, ¿quién de aquí tiene la mirada más peligrosa cuando quiere algo?",
+        "{P}, ¿qué cosa te han pedido hacer y dijiste que no, pero sí tenías ganas?"
+      ]
+    };
+
+    const bancoRetosBase = {
+      epico: [
+        ...retosOriginales,
+        "{P}, haz un tráiler dramático de 10 segundos sobre por qué {O1} merece ganar hoy.",
+        "{P}, deja que {O2} elija tu tono de voz para los próximos 2 turnos.",
+        "{P}, haz una reverencia épica frente a {O3} y pide tregua.",
+        "{P}, dale un beso en la mejilla a {O1} como si se despidieran en el aeropuerto."
+      ],
+      amigos: [
+        "{P}, haz el sonido de notificación de celular más convincente y mira a {O1}.",
+        "{P}, cuenta un chiste malo con cara de funeral mirando a {O2}.",
+        "{P}, haz un brindis con un vaso imaginario por {O3}.",
+        "{P}, imita la risa de {O1} durante 5 segundos."
+      ],
+      gaming: [
+        "{P}, narra el siguiente minuto de la sala como si fuera una final de esports.",
+        "{P}, haz 10 sentadillas o deja que {O1} te ponga un nombre de clan.",
+        "{P}, haz el sonido de carga, salto y explosión más épico posible."
+      ],
+      atrevido: [
+        "{P}, dale un abrazo de 8 segundos a {O1} sin decir ni una palabra.",
+        "{P}, haz contacto visual con {O2} por 10 segundos y suelta una sonrisa de villano.",
+        "{P}, deja que {O1} elija un reto rápido de 15 segundos para ti.",
+        "{P}, si {O1} acepta, dale un beso en la mejilla y acomódale el cuello de la camisa; si no, un choque de puños."
+      ]
+    };
+
+    const retosDisfrazados = [
+      "{EMI} y {MANU} tienen 15 segundos para hacer el choque de puños más exagerado de la sala.",
+      "{MANU} narra como comentarista deportivo y {EMI} actúa una pelea en cámara lenta.",
+      "{EMI} y {MANU} deben decir una palabra al mismo tiempo a la cuenta de 3 (sin ensayar).",
+      "{MANU} le hace una entrevista de 20 segundos a {EMI} sin poder reírse.",
+      "{EMI} dirige una pose épica y {MANU} tiene que copiarla al instante.",
+      "{EMI} y {MANU} intercambian su forma de hablar durante los próximos 2 turnos.",
+      "{MANU} le da un saludo de película a {EMI} y rematan con una reverencia doble.",
+      "{EMI}, dale un beso en la mejilla en cámara lenta a {MANU} como si fuera escena final de película.",
+      "{MANU}, dale un beso en la frente a {EMI} y dile un cumplido súper dramático.",
+      "{EMI} y {MANU}, duelo de miradas a 5 centímetros por 10 segundos; si se ríen, beso de medialuna.",
+      "Si ambos quieren, {EMI} y {MANU} se dan un pico rápido; si no, abrazo de 8 segundos sin soltarse.",
+      "{MANU}, haz como si le acomodaras el cabello a {EMI} y remata con un beso en la mejilla.",
+      "{EMI}, haz un 'beso de despedida' exagerado a {MANU} como si se fuera a una misión de 3 años.",
+      "{MANU} y {EMI}, pose de portada abrazados 10 segundos y un beso rápido en la mejilla al terminar."
+    ];
+
+    let players = structuredClone(defaultPlayers);
+    let customVerdades = [];
+    let customRetos = [];
+    let history = [];
     let currentIndex = 0;
     let playedCount = 0;
+    let emiBoost = 2.5;
+    let duoProb = 0.2;
+    let goldProb = 0.04;
+    let galaxyProb = 0.015;
+    let duoCooldown = 0;
 
-    const verdadesBase = [
-  "{P}, si tuvieras que darle un beso en la mejilla a alguien de aquí para salvar el mundo, ¿a quién eliges y por qué?",
-  "{P}, ¿quién de {O1}, {O2} o {O3} tiene la mejor vibra cuando se pone nervioso/a?",
-  "{P}, confiesa quién del grupo te cae mejor cuando están a solas y qué es lo que más te gusta de esa persona.",
-  "{P}, si pudieras borrar un recuerdo vergonzoso frente a {O1}, ¿cuál sería?",
-  "{P}, ¿alguna vez tuviste un mini crush o momento de duda con alguien de este cuarto?",
-  "{P}, del 1 al 10, ¿qué tan buen/a besador/a crees que es {O1} según su personalidad?",
-  "{P}, ¿cuál es el secreto más épico que nunca le has contado a {O2}?",
-  "{P}, si tuvieras que quedarte encerrado/a 24 horas en un ascensor con {O1} o con {O3}, ¿a quién escoges?",
-  "{P}, ¿qué es lo más atrevido que has pensado hacer en una fiesta pero no te animaste?",
-  "{P}, si hoy todos tuvieran que decir tu mayor debilidad, ¿qué diría {O1}?",
-  "{P}, ¿a quién de aquí le darías un abrazo largo ahora mismo sin dar explicaciones?",
-  "{P}, ¿cuál fue la última mentira piadosa que le dijiste a alguien del grupo?",
-  "{P}, si tuvieras que pasarle tu celular desbloqueado por 3 minutos a {O1} o a {O2}, ¿quién te da menos miedo?",
-  "{P}, ¿cuál es la primera impresión equivocada que tuviste de {O1} cuando lo/la conociste?",
-  "{P}, entre {O1}, {O2} y {O3}, ¿a quién llamarías primero si salieras de una cita terrible?",
-  "{P}, ¿qué mensaje has borrado o editado tres veces antes de mandárselo a alguien de aquí?",
-  "{P}, si pudieras leer el último chat que tuvo {O1} hoy, ¿qué crees que encontrarías?",
-  "{P}, ¿quién de este grupo crees que sobrevive mejor a un chisme y quién lo suelta en 5 segundos?",
-  "{P}, confiesa una manía o hábito raro tuyo que {O2} probablemente ya notó.",
-  "{P}, si tuvieras que armar una pareja sorpresa con dos personas de aquí, ¿a quiénes juntarías y por qué?",
-  "{P}, ¿cuál ha sido tu mayor 'tierra trágame' estando cerca de {O1}?",
-  "{P}, ¿qué canción te recuerda instantáneamente a {O3} aunque no tenga nada que ver con esa persona?",
-  "{P}, del 1 al 10, ¿qué tan buen cómplice serías para cubrirle una locura a {O1}?",
-  "{P}, ¿alguna vez fingiste que te gustaba un plan solo por no quedar mal con {O2} o {O3}?"
-];
+    function loadSave() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (Array.isArray(data.players) && data.players.length) {
+          players = data.players.map((p) => ({
+            name: p.name,
+            blocked: Boolean(p.blocked),
+            passes: typeof p.passes === "number" ? p.passes : 2,
+            score: typeof p.score === "number" ? p.score : 0,
+            lastType: p.lastType || null
+          }));
+        }
+        customVerdades = Array.isArray(data.customVerdades) ? data.customVerdades : [];
+        customRetos = Array.isArray(data.customRetos) ? data.customRetos : [];
+        history = Array.isArray(data.history) ? data.history.slice(0, 5) : [];
+        playedCount = Number(data.playedCount) || 0;
+        if (typeof data.emiBoost === "number") emiBoost = data.emiBoost;
+        if (typeof data.duoProb === "number") duoProb = data.duoProb;
+        if (typeof data.goldProb === "number") goldProb = data.goldProb;
+        if (typeof data.galaxyProb === "number") galaxyProb = data.galaxyProb;
+        if (data.mode) document.getElementById("modeSelect").value = data.mode;
+        if (data.tone) document.getElementById("toneSelect").value = data.tone;
+      } catch (_) {}
+    }
 
-    const retosBase = [
-  "{P}, dale un beso en la mejilla en cámara lenta y con música dramática tarareada por {O2} a {O1}.",
-  "{P}, dale un abrazo de película de 10 segundos a {O1} mientras {O2} y {O3} narran la escena como comentaristas.",
-  "{P}, mírate fijamente a los ojos con {O1} durante 15 segundos sin reírte; si alguno se ríe, le da un beso en la mejilla al otro.",
-  "{P}, dale un beso en la frente o en la mejilla a {O1} y dile un cumplido súper épico como si estuvieran en los premios Oscar.",
-  "{P}, haz una pose de portada de revista abrazando a {O1} y {O2} durante 10 segundos.",
-  "{P}, deja que {O1} elija a quién del grupo debes darle un beso rápido en la mejilla y un choque de manos épico.",
-  "{P}, actúa como guardaespaldas personal de {O1} durante las próximas 2 rondas, protegiéndolo/a de todo.",
-  "{P}, susúrrale algo súper gracioso al oído a {O2} hasta hacerlo/a reír, y luego dale un beso en la mejilla.",
-  "{P}, haz un brindis épico mirando a los ojos a {O3} como si fueran los protagonistas de una serie.",
-  "{P}, dale un abrazo grupal a {O1}, {O2} y {O3} mientras gritas el grito de guerra más épico que se te ocurra.",
-  "{P}, deja que {O1} escriba una palabra en tu mano o brazo mientras tú mantienes cara seria sin moverte.",
-  "{P}, hazle una declaración de amistad o admiración súper teatral de rodillas a {O2}.",
-  "{P}, dale un beso de medialuna a {O1} mientras {O2} hace efecto de sonido de campanitas.",
-  "{P}, si {O1} acepta, dale un pico rápido en la boca; si dice que no, cámbialo por un beso en la mejilla y una reverencia.",
-  "{P}, haz un duelo de miradas con {O2} a 5 centímetros de distancia; el primero en parpadear le da un beso de medialuna al otro.",
-  "{P}, dile a {O1} la frase más cursi de telenovela y remata con un beso en la mano o en la comisura (si está de acuerdo).",
-  "{P}, deja que {O1} y {O2} decidan si tu próximo beso es en la mejilla, en la frente o un piquito en la boca (siempre que {O3} acepte).",
-  "{P}, haz el pase de un dulce o galleta de boca a boca con {O1} sin usar las manos; si se cae, {O2} pone el siguiente reto.",
-  "{P}, acomódale el cabello a {O2} como estilista de celebridades y dale un beso de medialuna al terminar.",
-  "{P}, actúa como si {O1} fuera tu crush secreto en una película romántica durante 20 segundos y despídete con un beso en la mejilla.",
-  "{P}, haz una entrada triunfal hacia {O3}, pónganse espalda con espalda y luego gírense para un choque de caderas o un pico rápido si ambos quieren.",
-  "{P}, deja que {O1} te ponga un apodo ridículo y responde con un beso en la mejilla en tono de disculpa oficial.",
-  "{P}, haz un 'beso de despedida' súper exagerado a {O2} como si te fueras a la guerra por 3 años.",
-  "{P}, si {O1} está de acuerdo, dale un beso en la boca de 2 segundos con {O3} contando el tiempo en voz alta; si no, haz 10 sentadillas mirando a {O1}."
-];
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          players,
+          customVerdades,
+          customRetos,
+          history: history.slice(0, 5),
+          playedCount,
+          emiBoost,
+          duoProb,
+          goldProb,
+          galaxyProb,
+          mode: document.getElementById("modeSelect").value,
+          tone: document.getElementById("toneSelect").value
+        }));
+      } catch (_) {}
+    }
 
-    let poolVerdad = [...verdadesBase];
-    let poolReto = [...retosBase];
+    const pools = { verdad: {}, reto: {}, duo: [...retosDisfrazados] };
 
-    const playersListEl = document.getElementById("playersList");
-    const currentPlayerEl = document.getElementById("currentPlayer");
-    const resultCardEl = document.getElementById("resultCard");
-    const cardTypeEl = document.getElementById("cardType");
-    const cardTextEl = document.getElementById("cardText");
-    const counterEl = document.getElementById("counter");
+    function getDeck(type, mode) {
+      const base = type === "verdad" ? bancoVerdadesBase[mode] : bancoRetosBase[mode];
+      const extra = type === "verdad" ? customVerdades : customRetos;
+      return [...base, ...extra];
+    }
+
+    function resetPools() {
+      for (const m of Object.keys(bancoVerdadesBase)) {
+        pools.verdad[m] = getDeck("verdad", m);
+        pools.reto[m] = getDeck("reto", m);
+      }
+      pools.duo = [...retosDisfrazados];
+      duoCooldown = 0;
+    }
+
+    const isEmi = (p) => p.name.trim().toLowerCase() === "emi";
+    const isManu = (p) => p.name.trim().toLowerCase().includes("manu");
+    const activePlayers = () => players.filter((p) => !p.blocked);
+
+    function ensureCurrentIsActive() {
+      if (!players[currentIndex] || players[currentIndex].blocked) {
+        const idx = players.findIndex((p) => !p.blocked);
+        currentIndex = idx === -1 ? 0 : idx;
+      }
+    }
+
+    function pickWeightedActiveIndex() {
+      const candidates = players.map((p, idx) => ({ p, idx })).filter((i) => !i.p.blocked);
+      if (!candidates.length) return -1;
+      const weights = candidates.map((i) => (isEmi(i.p) ? emiBoost : 1));
+      const total = weights.reduce((a, b) => a + b, 0);
+      let r = Math.random() * total;
+      for (let i = 0; i < candidates.length; i++) {
+        r -= weights[i];
+        if (r <= 0) return candidates[i].idx;
+      }
+      return candidates[candidates.length - 1].idx;
+    }
+
+    function nextActiveIndex(fromIdx) {
+      for (let step = 1; step <= players.length; step++) {
+        const idx = (fromIdx + step) % players.length;
+        if (!players[idx].blocked) return idx;
+      }
+      return fromIdx;
+    }
 
     function renderPlayers() {
-      playersListEl.innerHTML = "";
-      players.forEach((name, idx) => {
-        const btn = document.createElement("button");
-        btn.className = "player-pill" + (idx === currentIndex ? " active" : "");
-        btn.textContent = name;
-        btn.onclick = () => {
-          currentIndex = idx;
-          updateTurnUI();
+      const list = document.getElementById("playersList");
+      list.innerHTML = "";
+      players.forEach((p, idx) => {
+        const card = document.createElement("div");
+        card.className =
+          "player-card" +
+          (idx === currentIndex && !p.blocked ? " active" : "") +
+          (p.blocked ? " blocked" : "");
+
+        const top = document.createElement("div");
+        top.className = "player-card-top";
+
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = p.name;
+
+        const lockBtn = document.createElement("button");
+        lockBtn.type = "button";
+        lockBtn.className = "lock-btn";
+        lockBtn.textContent = p.blocked ? "🔓" : "🔒";
+        lockBtn.onclick = (e) => {
+          e.stopPropagation();
+          p.blocked = !p.blocked;
+          ensureCurrentIsActive();
+          renderPlayers();
+          updateTurnLabel();
+          saveState();
         };
-        playersListEl.appendChild(btn);
+
+        const meta = document.createElement("div");
+        meta.className = "player-meta";
+        meta.textContent = `🎟️ ${p.passes} · ⭐ ${p.score}`;
+
+        card.onclick = () => {
+          if (p.blocked) return;
+          currentIndex = idx;
+          renderPlayers();
+          updateTurnLabel();
+        };
+
+        top.append(nameSpan, lockBtn);
+        card.append(top, meta);
+        list.appendChild(card);
       });
     }
 
-    function updateTurnUI() {
-      currentPlayerEl.textContent = players[currentIndex];
-      renderPlayers();
+    function renderHistory() {
+      const ul = document.getElementById("historyList");
+      ul.innerHTML = history.length
+        ? history.map((h) => `<li class="history-item">${h}</li>`).join("")
+        : `<li class="history-item">Aún no hay cartas en el historial.</li>`;
+    }
+
+    function updateTurnLabel() {
+      const active = activePlayers();
+      document.getElementById("currentPlayer").textContent = active.length
+        ? players[currentIndex].name
+        : "Todos bloqueados";
     }
 
     function formatPrompt(template) {
-      const active = players[currentIndex];
-      const others = players.filter((_, i) => i !== currentIndex).sort(() => Math.random() - 0.5);
+      const actor = players[currentIndex].name;
+      const others = players.filter((p) => !p.blocked && p.name !== actor).sort(() => Math.random() - 0.5);
+      const fb = (i) => (others[i] ? others[i].name : actor);
       return template
-        .replaceAll("{P}", `<strong>${active}</strong>`)
-        .replaceAll("{O1}", `<strong>${others[0]}</strong>`)
-        .replaceAll("{O2}", `<strong>${others[1]}</strong>`)
-        .replaceAll("{O3}", `<strong>${others[2]}</strong>`);
+        .replaceAll("{P}", `<strong>${actor}</strong>`)
+        .replaceAll("{O1}", `<strong>${fb(0)}</strong>`)
+        .replaceAll("{O2}", `<strong>${fb(1)}</strong>`)
+        .replaceAll("{O3}", `<strong>${fb(2)}</strong>`);
     }
 
-    function drawCard(type) {
-      let pool = type === "verdad" ? poolVerdad : poolReto;
-      if (pool.length === 0) {
-        if (type === "verdad") {
-          poolVerdad = [...verdadesBase];
-          pool = poolVerdad;
-        } else {
-          poolReto = [...retosBase];
-          pool = poolReto;
-        }
+    function rollRarity() {
+      const r = Math.random();
+      if (r < galaxyProb) return "galaxy";
+      if (r < galaxyProb + goldProb) return "gold";
+      return "normal";
+    }
+
+    function chooseTypeWithAntiRepeat(player, requestedType) {
+      if (player.lastType !== requestedType) return requestedType;
+      const alt = requestedType === "verdad" ? "reto" : "verdad";
+      const mode = document.getElementById("modeSelect").value;
+      const altPool = alt === "verdad" ? pools.verdad[mode] : pools.reto[mode];
+      return altPool && altPool.length ? alt : requestedType;
+    }
+
+    function showCard(typeLabel, text, modeClass, rarity = "normal", countAsPlayed = true) {
+      const card = document.getElementById("resultCard");
+      card.classList.remove("verdad-mode", "reto-mode", "rare-gold", "rare-galaxy", "pop");
+      void card.offsetWidth;
+      card.classList.add(modeClass, "pop");
+      if (rarity === "gold") card.classList.add("rare-gold");
+      if (rarity === "galaxy") card.classList.add("rare-galaxy");
+
+      const rarityTag = rarity === "galaxy" ? " ✦ GALAXY" : rarity === "gold" ? " ★ DORADA" : "";
+      document.getElementById("cardType").textContent = typeLabel + rarityTag;
+      document.getElementById("cardText").innerHTML = text;
+
+      if (countAsPlayed) {
+        playedCount++;
+        document.getElementById("counter").textContent = `Cartas jugadas: ${playedCount}`;
+        history.unshift(`${typeLabel}${rarityTag}: ${text.replaceAll(/<\/?strong>/g, "")}`);
+        history = history.slice(0, 5);
+        renderHistory();
+        saveState();
+      }
+    }
+
+    function tryDisguisedDuoCard(rarity) {
+      const emi = players.find((p) => isEmi(p) && !p.blocked);
+      const manu = players.find((p) => isManu(p) && !p.blocked);
+      if (!emi || !manu) return false;
+      if (!pools.duo.length) pools.duo = [...retosDisfrazados];
+      const tpl = pools.duo.splice(Math.floor(Math.random() * pools.duo.length), 1)[0];
+      const text = tpl
+        .replaceAll("{EMI}", `<strong>${emi.name}</strong>`)
+        .replaceAll("{MANU}", `<strong>${manu.name}</strong>`);
+      showCard("⚡ RETO ÉPICO", text, "reto-mode", rarity);
+      emi.lastType = "reto";
+      duoCooldown = 3;
+      return true;
+    }
+
+    function drawCard(requestedType, forceStealthDuo = false) {
+      if (!activePlayers().length) {
+        showCard("SIN JUGADORES", "Desbloquea al menos un jugador para continuar.", "verdad-mode", "normal", false);
+        return;
+      }
+      ensureCurrentIsActive();
+      const currentPlayer = players[currentIndex];
+
+      if (duoCooldown > 0 && !forceStealthDuo) duoCooldown--;
+
+      const rarity = rollRarity();
+      const isEmiTurn = isEmi(currentPlayer);
+      const canTriggerDuo =
+        requestedType === "reto" &&
+        (forceStealthDuo || (isEmiTurn && duoCooldown === 0 && Math.random() < duoProb));
+
+      if (canTriggerDuo && tryDisguisedDuoCard(rarity)) {
+        currentIndex = nextActiveIndex(currentIndex);
+        renderPlayers();
+        updateTurnLabel();
+        return;
       }
 
-      const randomIdx = Math.floor(Math.random() * pool.length);
-      const selected = pool.splice(randomIdx, 1)[0];
+      const type = chooseTypeWithAntiRepeat(currentPlayer, requestedType);
+      const tone = document.getElementById("toneSelect").value;
+      const mode =
+        tone === "picante" && Math.random() < 0.45
+          ? "atrevido"
+          : tone === "tranquilo" && Math.random() < 0.45
+          ? "amigos"
+          : document.getElementById("modeSelect").value;
 
-      resultCardEl.classList.remove("verdad-mode", "reto-mode", "pop");
-      void resultCardEl.offsetWidth;
-      resultCardEl.classList.add(type === "verdad" ? "verdad-mode" : "reto-mode", "pop");
+      let pool = type === "verdad" ? pools.verdad[mode] : pools.reto[mode];
+      if (!pool || !pool.length) {
+        pool = getDeck(type, mode);
+        if (type === "verdad") pools.verdad[mode] = pool;
+        else pools.reto[mode] = pool;
+      }
 
-      cardTypeEl.textContent = type === "verdad" ? "💬 VERDAD ÉPICA" : "⚡ RETO ÉPICO";
-      cardTextEl.innerHTML = formatPrompt(selected);
+      const selected = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
+      currentPlayer.lastType = type;
+      if (rarity === "galaxy") currentPlayer.score += 3;
+      else if (rarity === "gold") currentPlayer.score += 2;
+      else currentPlayer.score += 1;
 
-      playedCount++;
-      counterEl.textContent = `Cartas jugadas: ${playedCount}`;
+      showCard(
+        type === "verdad" ? "💬 VERDAD ÉPICA" : "⚡ RETO ÉPICO",
+        formatPrompt(selected),
+        type === "verdad" ? "verdad-mode" : "reto-mode",
+        rarity
+      );
 
-      // Avanzar automáticamente al siguiente jugador para la próxima ronda
-      currentIndex = (currentIndex + 1) % players.length;
-      updateTurnUI();
+      currentIndex = Math.random() < 0.22 ? pickWeightedActiveIndex() : nextActiveIndex(currentIndex);
+      renderPlayers();
+      updateTurnLabel();
     }
+
+    document.getElementById("passBtn").onclick = () => {
+      if (!activePlayers().length) return;
+      ensureCurrentIsActive();
+      const p = players[currentIndex];
+      if (p.passes > 0) {
+        p.passes--;
+        currentIndex = nextActiveIndex(currentIndex);
+        renderPlayers();
+        updateTurnLabel();
+        saveState();
+        showCard("⏭️ COMODÍN USADO", `<strong>${p.name}</strong> pasó su turno (le quedan ${p.passes}).`, "verdad-mode", "normal", false);
+      } else {
+        p.score -= 1;
+        currentIndex = nextActiveIndex(currentIndex);
+        renderPlayers();
+        updateTurnLabel();
+        saveState();
+        showCard("💥 SIN COMODINES", `<strong>${p.name}</strong> no tenía comodines: -1 punto y paga reto grupal.`, "reto-mode", "normal", false);
+      }
+    };
 
     document.getElementById("btnVerdad").onclick = () => drawCard("verdad");
     document.getElementById("btnReto").onclick = () => drawCard("reto");
+    document.getElementById("toggleSecretBtn").onclick = () => document.getElementById("secretPanel").classList.toggle("open");
 
     document.getElementById("spinBtn").onclick = () => {
+      const idx = pickWeightedActiveIndex();
+      if (idx === -1) return;
       let spins = 0;
-      const interval = setInterval(() => {
-        currentIndex = Math.floor(Math.random() * players.length);
-        updateTurnUI();
+      const timer = setInterval(() => {
+        const cand = activePlayers();
+        const pick = cand[Math.floor(Math.random() * cand.length)];
+        currentIndex = players.indexOf(pick);
+        renderPlayers();
+        updateTurnLabel();
         spins++;
-        if (spins >= 10) clearInterval(interval);
-      }, 60);
+        if (spins >= 10) {
+          clearInterval(timer);
+          currentIndex = idx;
+          renderPlayers();
+          updateTurnLabel();
+        }
+      }, 65);
+    };
+
+    function syncSlidersUI() {
+      document.getElementById("weightRange").value = emiBoost;
+      document.getElementById("weightVal").textContent = emiBoost >= 4 ? "Alta" : emiBoost >= 2 ? "Media-alta" : "Normal";
+      document.getElementById("pairRange").value = Math.round(duoProb * 100);
+      document.getElementById("pairVal").textContent = `${Math.round(duoProb * 100)}%`;
+      document.getElementById("goldRange").value = goldProb * 100;
+      document.getElementById("goldVal").textContent = `${(goldProb * 100).toFixed(1)}%`;
+      document.getElementById("galaxyRange").value = galaxyProb * 100;
+      document.getElementById("galaxyVal").textContent = `${(galaxyProb * 100).toFixed(1)}%`;
+    }
+
+    document.getElementById("weightRange").oninput = (e) => { emiBoost = Number(e.target.value); syncSlidersUI(); saveState(); };
+    document.getElementById("pairRange").oninput = (e) => { duoProb = Number(e.target.value) / 100; syncSlidersUI(); saveState(); };
+    document.getElementById("goldRange").oninput = (e) => { goldProb = Number(e.target.value) / 100; syncSlidersUI(); saveState(); };
+    document.getElementById("galaxyRange").oninput = (e) => { galaxyProb = Number(e.target.value) / 100; syncSlidersUI(); saveState(); };
+
+    document.getElementById("modeSelect").onchange = saveState;
+    document.getElementById("toneSelect").onchange = saveState;
+
+    document.getElementById("addCustomBtn").onclick = () => {
+      const input = document.getElementById("customText");
+      const text = input.value.trim();
+      if (!text) return;
+      if (document.getElementById("customType").value === "verdad") customVerdades.push(text);
+      else customRetos.push(text);
+      input.value = "";
+      resetPools();
+      saveState();
+      showCard("💾 GUARDADA", "Carta agregada al mazo y guardada en este navegador.", "verdad-mode", "normal", false);
+    };
+
+    document.getElementById("unlockAllBtn").onclick = () => {
+      players.forEach((p) => (p.blocked = false));
+      ensureCurrentIsActive();
+      renderPlayers();
+      updateTurnLabel();
+      saveState();
+    };
+
+    document.getElementById("addPlayerBtn").onclick = () => {
+      const input = document.getElementById("newPlayerInput");
+      const name = input.value.trim();
+      if (!name) return;
+      players.push({ name, blocked: false, passes: 2, score: 0, lastType: null });
+      input.value = "";
+      renderPlayers();
+      updateTurnLabel();
+      saveState();
+    };
+
+    document.getElementById("codeBtn").onclick = () => {
+      const input = document.getElementById("codeInput");
+      const val = input.value.trim();
+      if (val.toUpperCase() === "VERSO") document.body.classList.toggle("verso-gold");
+      if (val.toUpperCase() === "MEGA ADMIN :)") document.getElementById("adminBanner").classList.toggle("show");
+      input.value = "";
     };
 
     document.getElementById("resetBtn").onclick = () => {
-      poolVerdad = [...verdadesBase];
-      poolReto = [...retosBase];
-      playedCount = 0;
-      counterEl.textContent = "Cartas jugadas: 0";
-      resultCardEl.classList.remove("verdad-mode", "reto-mode");
-      cardTypeEl.textContent = "MAZO REINICIADO";
-      cardTextEl.innerHTML = "Todas las verdades y retos están listos de nuevo.";
+      resetPools();
+      showCard("MAZO REINICIADO", "Cartas base y personalizadas listas de nuevo.", "verdad-mode", "normal", false);
     };
 
-    updateTurnUI();
+    document.getElementById("wipeSaveBtn").onclick = () => {
+      localStorage.removeItem(STORAGE_KEY);
+      players = structuredClone(defaultPlayers);
+      customVerdades = [];
+      customRetos = [];
+      history = [];
+      playedCount = 0;
+      currentIndex = 0;
+      resetPools();
+      syncSlidersUI();
+      renderPlayers();
+      renderHistory();
+      updateTurnLabel();
+      document.getElementById("counter").textContent = "Cartas jugadas: 0";
+      showCard("GUARDADO BORRADO", "Se restauraron los valores por defecto.", "verdad-mode", "normal", false);
+    };
+
+    document.addEventListener("keydown", (e) => {
+      if (!e.altKey) return;
+      if (e.key.toLowerCase() === "e") {
+        const idx = players.findIndex((p) => isEmi(p) && !p.blocked);
+        if (idx !== -1) { currentIndex = idx; renderPlayers(); updateTurnLabel(); }
+      }
+      if (e.key.toLowerCase() === "m") drawCard("reto", true);
+    });
+
+    loadSave();
+    resetPools();
+    syncSlidersUI();
+    renderPlayers();
+    renderHistory();
+    updateTurnLabel();
+    document.getElementById("counter").textContent = `Cartas jugadas: ${playedCount}`;
   </script>
 </body>
 </html>
